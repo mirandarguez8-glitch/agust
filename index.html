@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agustín - Carbonero Perfil</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIABLES DE COLOR (PEÑAROL & ROMÁNTICO) --- */
+        :root {
+            --oro: #FCD116;
+            --negro-puro: #000000;
+            --negro-suave: #121212;
+            --blanco: #ffffff;
+            --romance: #ff4b72;
+            --glass-bg: rgba(18, 18, 18, 0.85);
+            --glass-border: rgba(252, 209, 22, 0.25);
+        }
+
+        /* --- RESET Y ESTILOS GLOBALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--negro-puro);
+            background-image: linear-gradient(90deg, rgba(252, 209, 22, 0.02) 1px, transparent 1px),
+                              linear-gradient(var(--negro-puro), var(--negro-suave));
+            background-size: 24px 100%, 100% 100%;
+            color: var(--blanco);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .profile-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 
+                        0 0 25px rgba(252, 209, 22, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Franja superior aurinegra */
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--oro) 0%, var(--negro-puro) 50%, var(--oro) 100%);
+        }
+
+        /* --- AVATAR --- */
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--oro);
+            box-shadow: 0 0 20px rgba(252, 209, 22, 0.2);
+        }
+
+        /* --- CONTENEDOR DEL TÍTULO ANIMADO --- */
+        .title-wrapper {
+            position: relative;
+            display: inline-block;
+            margin: 0 auto 10px;
+            padding: 0 40px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--blanco);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hit-letter {
+            display: inline-block;
+            color: var(--oro);
+            position: relative;
+            animation: letterImpact 3s infinite ease-in-out;
+            animation-delay: 1.2s;
+            transform-origin: bottom center;
+        }
+
+        .hit-letter::after {
+            content: '★';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.7);
+            font-size: 1.2rem;
+            color: var(--oro);
+            opacity: 0;
+            animation: starFlash 3s infinite ease-in-out;
+            animation-delay: 1.2s;
+        }
+
+        /* --- EL BALÓN DE FÚTBOL --- */
+        .soccer-ball {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            border-radius: 50%;
+            bottom: 12px;
+            left: -20px;
+            background-image: 
+                radial-gradient(circle at 50% 50%, #000 3px, transparent 4px),
+                radial-gradient(circle at 0% 50%, #000 2px, transparent 3px),
+                radial-gradient(circle at 100% 50%, #000 2px, transparent 3px),
+                radial-gradient(circle at 50% 0%, #000 2px, transparent 3px),
+                radial-gradient(circle at 50% 100%, #000 2px, transparent 3px);
+            border: 1px solid #000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            animation: ballKick 3s infinite cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes ballKick {
+            0% { left: -20px; transform: translateY(-40px) rotate(0deg); }
+            35% { transform: translateY(0px) rotate(180deg); }
+            40% { left: calc(100% - 62px); transform: translateY(-15px) rotate(360deg); }
+            55% { left: calc(100% - 35px); transform: translateY(0px) rotate(540deg); opacity: 1; }
+            70%, 100% { left: calc(100% - 15px); transform: translateY(100px) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes letterImpact {
+            0%, 39% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 0px transparent); }
+            40% { transform: scale(0.9) rotate(8deg); filter: drop-shadow(0 0 15px var(--oro)); }
+            45% { transform: scale(1.1) rotate(-4deg); }
+            50% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes starFlash {
+            0%, 39% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+            40% { opacity: 1; transform: translateX(-50%) scale(1.3); filter: drop-shadow(0 0 8px var(--oro)); }
+            55% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            70%, 100% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+        }
+
+        /* --- SUBTÍTULO --- */
+        .subtitle {
+            font-size: 0.95rem;
+            color: #a5a5a5;
+            font-weight: 400;
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- BOTONES --- */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: block;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--oro);
+            color: var(--negro-puro);
+            box-shadow: 0 4px 15px rgba(252, 209, 22, 0.25);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--blanco);
+            color: var(--negro-puro);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.04);
+            color: var(--blanco);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(252, 209, 22, 0.08);
+            border-color: var(--oro);
+            color: var(--oro);
+            transform: translateY(-3px);
+        }
+
+        .btn-love {
+            background-color: var(--oro);
+            color: var(--negro-puro);
+            box-shadow: 0 4px 15px rgba(252, 209, 22, 0.25);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            text-transform: none;
+            font-size: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-love:hover {
+            background-color: var(--blanco);
+            color: var(--romance);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 75, 114, 0.25);
+        }
+
+        /* --- CONTENEDORES INTERACTIVOS --- */
+        .toggle-section {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, opacity 0.4s ease-in-out, margin-top 0.4s ease-in-out;
+            width: 100%;
+        }
+
+        .toggle-section.active {
+            opacity: 1;
+            margin-top: 20px;
+            padding: 5px;
+        }
+
+        #gallerySection.active { max-height: 160px; }
+        #peñarolVideo.active { max-height: 270px; }
+        #loveSection.active { max-height: 380px; }
+
+        /* --- SECCIÓN GALERÍA HORIZONTAL --- */
+        .gallery-row {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-start;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gallery-row::-webkit-scrollbar { height: 4px; }
+        .gallery-row::-webkit-scrollbar-thumb { background: var(--oro); border-radius: 10px; }
+
+        .gallery-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid var(--glass-border);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .gallery-img:hover { transform: scale(1.05); border-color: var(--oro); }
+
+        /* --- SECCIÓN VIDEO --- */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        /* --- SECCIÓN AMOR CON EFECTO ROMÁNTICO --- */
+        .love-card-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 75, 114, 0.3);
+            background: #0a0a0a;
+            box-shadow: 0 10px 25px rgba(255, 75, 114, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .love-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            filter: blur(0) saturate(1.1);
+            transform: scale(1);
+        }
+
+        .love-img.animate {
+            animation: romanticReveal 1.5s ease-out forwards;
+        }
+
+        .love-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: #ff8fa4;
+            text-shadow: 0 0 10px rgba(255, 75, 114, 0.4);
+            margin-top: 8px;
+            animation: pulseText 2s infinite ease-in-out;
+        }
+
+        .hearts-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 75, 114, 0.7);
+            font-size: 1.2rem;
+            bottom: -20px;
+            animation: floatHeart 4s linear infinite;
+        }
+
+        .hp1 { left: 15%; animation-duration: 3.5s; animation-delay: 0s; }
+        .hp2 { left: 45%; animation-duration: 4.5s; animation-delay: 1s; }
+        .hp3 { left: 75%; animation-duration: 4s; animation-delay: 2s; }
+
+        @keyframes romanticReveal {
+            0% { filter: blur(8px) saturate(0.5); transform: scale(1.05); }
+            100% { filter: blur(0) saturate(1.1); transform: scale(1); }
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.8; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-300px) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        @keyframes pulseText {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; text-shadow: 0 0 15px rgba(255, 75, 114, 0.7); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 480px) {
+            .profile-card { padding: 35px 20px; }
+            .title { font-size: 2.1rem; }
+            .avatar-container { width: 110px; height: 110px; }
+            .gallery-img { width: 110px; height: 110px; }
+            .love-card-wrapper { height: 230px; }
+            #loveSection.active { max-height: 330px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="avatar-container">
+            <img src="https://xatimg.com/image/0Iizr9O3oCdK.png" alt="Agustín" class="avatar">
+        </div>
+
+        <div class="title-wrapper">
+            <div class="soccer-ball"></div>
+            <h1 class="title">Agust<span class="hit-letter">í</span>n</h1>
+        </div>
+        
+        <p class="subtitle">Carbonero de alma | Perfil Oficial</p>
+
+        <div class="buttons-container">
+            <button class="btn btn-primary" onclick="toggleSection('gallerySection')">1891 💛🖤</button>
+            <button class="btn btn-secondary" onclick="toggleSection('peñarolVideo')">Música</button>
+            <button class="btn btn-love" onclick="toggleSection('loveSection')">Amor</button>
+        </div>
+
+        <div class="toggle-section" id="gallerySection">
+            <div class="gallery-row">
+                <img src="https://xatimg.com/image/8AZkq8oOZ2zz.jpg" alt="Peñarol Imagen 1" class="gallery-img">
+                <img src="https://xatimg.com/image/PVXbqhwTQUk5.jpg" alt="Peñarol Imagen 2" class="gallery-img">
+                <img src="https://www.descubrimontevideo.uy/sites/default/files/styles/max_1300x1300/public/2024-10/jugadores%20pe%C3%B1arol.jpg?itok=SshxgyQF" alt="Jugadores Peñarol" class="gallery-img">
+            </div>
+        </div>
+
+        <div class="toggle-section" id="peñarolVideo">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/RoXhyrkdMMI" 
+                        title="Peñarol Video" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="toggle-section" id="loveSection">
+            <div class="love-card-wrapper">
+                <div class="hearts-layer">
+                    <span class="heart-particle hp1">❤</span>
+                    <span class="heart-particle hp2">❤</span>
+                    <span class="heart-particle hp3">❤</span>
+                </div>
+                <img src="https://xatimg.com/image/N6ZXVuKqcCT3.jpg" alt="Sección Amor" class="love-img">
+            </div>
+            <div class="love-name">Miranda ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(sectionId) {
+            const sections = ['gallerySection', 'peñarolVideo', 'loveSection'];
+            const target = document.getElementById(sectionId);
+            const isCurrentlyActive = target.classList.contains('active');
+
+            // 1. Desactivar todas las secciones excepto la seleccionada
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (id !== sectionId) {
+                    section.classList.remove('active');
+                }
+            });
+
+            // 2. Controlar la sección objetivo
+            if (isCurrentlyActive) {
+                target.classList.remove('active');
+            } else {
+                target.classList.add('active');
+                
+                // Reiniciar animación de revelado suave si entramos a la sección amor
+                if (sectionId === 'loveSection') {
+                    const loveImg = target.querySelector('.love-img');
+                    loveImg.classList.remove('animate');
+                    void loveImg.offsetWidth; // Truco de reflujo para resetear la lectura del DOM
+                    loveImg.classList.add('animate');
+                }
+            }
+        }
+    </script>
+
+</body>
+  </html>
